@@ -8,7 +8,7 @@
 #films,#venues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}#films video{aspect-ratio:9/14;background:black;object-fit:contain}#films article{position:relative}#films h3{font-size:26px;margin-top:15px}#venues article{display:flex;flex-direction:column;align-items:flex-start}#venues img{aspect-ratio:1.4;object-fit:cover;filter:saturate(.65)}#venues h3{margin:24px 0 12px;font-size:clamp(27px,2.5vw,40px)}#venues p{margin-bottom:18px}#venues strong{margin-top:auto}#venues .link{margin-top:8px}
 #faq{border-top:1px solid var(--rule);align-items:start}details{border-bottom:1px solid var(--rule);padding:20px 0}summary{cursor:pointer;list-style:none;font-size:18px;font-weight:bold;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary:after{content:'+'}details[open] summary:after{content:'−'}details p{margin-top:14px}.closeout{background:var(--gold);padding:60px 5%;text-align:center}.black{background:var(--ink);color:white}.black:hover{color:black}footer .bar{padding:36px 0;gap:18px;flex-wrap:wrap}
 dialog{background:var(--paper);color:var(--ink);width:min(490px,96%);max-height:94dvh;border:0;padding:0;border-radius:9px;overscroll-behavior:contain}dialog::backdrop{background:#090909c9}body:has(dialog[open]){overflow:hidden}form{padding:32px;position:relative}form h2{font-size:42px}#close{position:absolute;top:13px;right:10px;width:48px;height:48px}label{display:block;min-width:0;font-size:13px;font-weight:bold;margin-top:12px}input,select{width:100%;display:block;font:16px Arial;color:#151515;background:white;min-width:0;border:1px solid #0003;border-radius:5px;padding:10px;min-height:44px;margin:4px 0 0}input[type=date],input[type=time]{appearance:none;-webkit-appearance:none}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.total{font-weight:bold;margin:18px 0 6px}.total output{font:25px var(--display)}form small{display:block;line-height:1.35}form .btn{width:100%;margin-top:16px}.calendar{display:block;text-align:center;text-decoration:underline;margin-top:16px;font-size:14px}
-[hidden]{display:none!important}#intro{position:fixed;inset:0;z-index:90;background:#0b0b0b;display:grid;place-items:center;color:white;overflow:hidden}#intro:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0b0b0b 1%,transparent 66%),url(assets/ring.jpg) 50% 38%/cover no-repeat;max-width:760px;margin:auto;mask-image:linear-gradient(90deg,transparent,#000 20% 80%,transparent)}.poster{z-index:1;text-align:center;align-self:end;margin-bottom:11svh;text-shadow:0 3px 18px #0009}.poster strong{display:block;font-size:min(17vw,12svh);margin:10px 0;animation:punch .7s ease-out}.poster i{display:block;height:4px;background:var(--gold);animation:line 1.85s linear;transform-origin:left;margin:12px auto}#skip{position:absolute;right:5%;top:6%;padding:16px;background:#111b;border-radius:4px}@keyframes punch{from{opacity:0;transform:translateY(40px) skew(-10deg)}}@keyframes line{from{transform:scaleX(0)}}#intro:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,#ffce7238 49%,transparent 60%);animation:sweep 1.5s both}@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+[hidden]{display:none!important}#intro{position:fixed;inset:0;z-index:90;background:#0b0b0b;display:grid;place-items:center;color:white;overflow:hidden}#intro:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0b0b0b 1%,transparent 66%),url(assets/mohi-ring.webp) 50% 38%/cover no-repeat;max-width:760px;margin:auto;mask-image:linear-gradient(90deg,transparent,#000 20% 80%,transparent)}.poster{z-index:1;text-align:center;align-self:end;margin-bottom:11svh;text-shadow:0 3px 18px #0009}.poster strong{display:block;font-size:min(17vw,12svh);margin:10px 0;animation:punch .7s ease-out}.poster i{display:block;height:4px;background:var(--gold);animation:line 1.85s linear;transform-origin:left;margin:12px auto}#skip{position:absolute;right:5%;top:6%;padding:16px;background:#111b;border-radius:4px}@keyframes punch{from{opacity:0;transform:translateY(40px) skew(-10deg)}}@keyframes line{from{transform:scaleX(0)}}#intro:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,#ffce7238 49%,transparent 60%);animation:sweep 1.5s both}@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @media(max-width:900px){
 nav{display:none}nav.open{display:grid;position:absolute;top:100%;inset-inline:0;padding:22px 6%;background:var(--ink);gap:0}nav a{padding:16px 0;border-bottom:1px solid #fff3}#menu{display:grid;align-content:center;gap:6px;width:30px;height:44px}#menu i{height:2px;background:white}.tools{gap:14px}.wrap{width:90%}.heroText{padding-block:68px}.plan{flex-wrap:wrap;gap:12px}.plan h3{width:auto}.plan p{width:100%;order:4}.split{gap:40px}.btn{padding-inline:16px;gap:10px}
 }
@@ -19,3 +19,44 @@ header .bar{height:64px}.brand{font-size:14px;gap:6px}.brand img{width:42px}.too
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 .consent{display:flex;gap:10px;align-items:start;margin-bottom:12px;font-weight:400}.consent input{width:18px;height:18px;min-height:0;flex:none;accent-color:#111}#films video{aspect-ratio:9/16}.btn:disabled{opacity:.65}.strip div{will-change:transform}
+
+.brand img{border-radius:0;width:156px;height:auto}
+header .brand img{width:clamp(98px,31vw,156px)}
+#lang{min-height:44px;min-width:35px}
+h1,h2{letter-spacing:-.018em}
+.heroText h1,.bill h1{transform:skew(-5deg);transform-origin:left bottom;padding-left:.02em}
+.dark,.booking{background-color:#111110;background-image:linear-gradient(118deg,#ffc3370d,transparent 42%),repeating-linear-gradient(125deg,transparent 0 5px,#ffffff04 5px 6px)}
+.hero:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(125deg,transparent 0 5px,#ffffff06 5px 6px),radial-gradient(ellipse at left bottom,#ffae0017,transparent 50%)}
+.plan h3,.link{transition:transform .25s,color .25s}
+@media(hover:hover){.plan:hover h3,.link:hover{transform:translateX(6px)}}
+@keyframes enterSection{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes cutIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.arrive,.opened .heroText p,.opened .actions{animation:enterSection .6s ease-out backwards}
+.opened .actions{animation-delay:.14s}
+h2.arrive,.opened h1,.method.arrive{animation:cutIn .68s cubic-bezier(.2,.65,.22,1) backwards}
+#films article:nth-child(2),#venues article:nth-child(2){animation-delay:.09s}
+#films article:nth-child(3),#venues article:nth-child(3){animation-delay:.18s}
+.booking{color:var(--paper)}
+.bookingLayout{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:5%;padding-block:48px}
+.bill{position:sticky;top:105px;background:linear-gradient(0deg,#111 0%,transparent 78%),linear-gradient(90deg,#1119,transparent),url(assets/mohi-ring.webp) center 35%/cover;padding:clamp(210px,25vw,425px) 6% 38px}
+.bill h1{font-size:clamp(48px,6.15vw,96px)}
+.bill .label{font-size:11px}
+#request{counter-reset:steps;background:var(--paper);color:var(--ink);border-top:5px solid var(--gold);padding:clamp(18px,3vw,42px)}
+#request h2{display:flex;align-items:center;gap:12px;font-size:clamp(26px,3vw,38px);margin:0 0 12px}
+#request h2:before{counter-increment:steps;content:'0' counter(steps);font-size:18px;padding:6px 8px;background:var(--gold)}
+#request h2:not(:first-child){margin-top:24px;padding-top:22px;border-top:1px solid var(--rule)}
+#request input,#request select{min-height:48px}
+#request #agree{min-height:20px}
+input,select{scroll-margin-top:95px}
+#request .total{background:var(--ink);color:var(--paper);padding:10px 14px}
+#price{color:var(--gold)}
+#request button{height:auto;padding-block:14px}
+@media(max-width:850px){
+.bookingLayout{display:block;padding:0 0 40px;width:min(100%,560px)}
+.bill{position:relative;top:auto;padding:52px 5% 22px;background-image:linear-gradient(90deg,#111 0%,#1119 48%,transparent),linear-gradient(0deg,#111,transparent 65%),url(assets/mohi-ring.webp);background-size:cover,cover,65% auto;background-repeat:no-repeat;background-position:center,center,right 32%}
+.bill h1{font-size:clamp(39px,10.6vw,64px);margin:14px 0}
+.bill p,.bill .label{font-size:11px}
+#request{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){.tools{gap:5px}.actions .btn{font-size:10px;gap:5px;padding-inline:8px}header .btn{padding-inline:7px}.label{letter-spacing:.06em}h2{font-size:41px}#request .btn{font-size:11px;letter-spacing:.04em}}
+.bill p{color:#fff}.heroText .label span,.bill .label{text-shadow:0 1px 4px #000,0 0 10px #000}

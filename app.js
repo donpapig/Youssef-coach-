@@ -23,22 +23,26 @@ const faq=[
  ['How do I pay?','Comment payer ?','Pay on site in dirhams or euros. Bank transfer is available for ten-session packs.','Règlement sur place en dirhams ou en euros. Virement possible pour les packs de dix séances.'],
  ['When is my session confirmed?','Quand ma séance est-elle confirmée ?','Sessions are by appointment seven days a week. Send your request on WhatsApp and wait for Youssef to confirm the time.','Sur rendez-vous sept jours sur sept. Envoyez la demande par WhatsApp et attendez la confirmation du coach.']
 ];
+const booking=!!$('request');
 function render(){
  document.documentElement.lang=L('en','fr');
  document.querySelectorAll('[data-fr]').forEach(el=>{if(!el.dataset.en)el.dataset.en=el.innerHTML;el.innerHTML=fr?el.dataset.fr:el.dataset.en});
  $('lang').textContent=L('FR','EN');$('lang').ariaLabel=L('Français','English');
+ if(booking){
  $('notes').placeholder=L('Goals, villa area, group size…',$('notes').dataset.placeholder);
+ for(const [id,list] of [['type',formats],['place',places]]){
+ const old=$(id).value;$(id).replaceChildren(...list.map(([key,en,f])=>new Option(L(en,f),key)));if(old)$(id).value=old
+ }
+ update();return
+ }
  const tickets=L(['PRIVATE COACHING','MARRAKECH','60 MINUTES','ALL LEVELS'],['COACHING PRIVÉ','MARRAKECH','60 MINUTES','TOUS NIVEAUX']);
  document.querySelector('.strip div').innerHTML=('<span>'+tickets.map(x=>x+'<b>✦</b>').join('')+'</span>').repeat(6);
  $('formats').innerHTML=formats.map(([id,en,f,d,df],i)=>'<button class="plan" data-book="'+id+'"><span>0'+(i+1)+'</span><h3>'+L(en,f)+'</h3><p>'+L(d,df)+'</p><strong>'+ (id==='solo'?L('From 300 DH','Dès 300 DH'):L('By quote','Sur devis'))+' ↗</strong></button>').join('');
  $('venues').innerHTML=places.map(([id,en,f,d,df,img])=>'<article><img loading="lazy" alt="" src="assets/'+img+'.jpg"><h3>'+L(en,f)+'</h3><p>'+L(d,df)+'</p><strong>'+(id==='home'?L('Personal quote','Sur devis'):fees[id][1]+' DH / '+L('session','séance')+'<br>'+fees[id][10]+' DH / 10 '+L('sessions','séances'))+'</strong><button class="link" data-book="solo" data-place="'+id+'">'+L('Choose location','Choisir le lieu')+' ↗</button></article>').join('');
  $('questions').innerHTML=faq.map(([q,qf,a,af])=>'<details><summary>'+L(q,qf)+'</summary><p>'+L(a,af)+'</p></details>').join('');
- for(const [id,list] of [['type',formats],['place',places]]){
- const old=$(id).value;$(id).replaceChildren(...list.map(([key,en,f])=>new Option(L(en,f),key)));if(old)$(id).value=old
- }
  document.querySelectorAll('#films h3').forEach((h,i)=>h.textContent=L(['Pad work','Conditioning','Kids’ footwork'][i],['Pattes d’ours','Préparation physique','Appuis • enfants'][i]));
- update()
 }
+if(!booking){
 $('films').hidden=false;
 for(let i=1;i<=3;i++){
  const a=document.createElement('article');a.innerHTML='<video playsinline controls preload="none" poster="assets/poster-video-'+i+'.jpg" src="assets/video-'+i+'.mp4"></video><h3></h3>';
@@ -47,6 +51,15 @@ for(let i=1;i<=3;i++){
 }
 function menu(show){$('nav').classList.toggle('open',show);$('menu').setAttribute('aria-expanded',show)}
 $('menu').onclick=()=>menu(!$('nav').classList.contains('open'));
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#menu'))menu(false);
+ const b=e.target.closest('[data-book]');if(!b)return;
+ const params=new URLSearchParams();
+ if(b.dataset.book)params.set('type',b.dataset.book);
+ if(b.dataset.place)params.set('place',b.dataset.place);
+ location.assign('/booking'+(params.toString()?'?'+params:''))
+});
+}
 $('lang').onclick=()=>{fr=!fr;try{localStorage.setItem('ym-lang',fr?'fr':'en')}catch{}render()};
 function now(){let a=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Casablanca',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));return [a.year+'-'+a.month+'-'+a.day,a.hour+':'+a.minute]}
 function update(){
@@ -56,13 +69,11 @@ function update(){
  $('notice').textContent=L('Marrakech time. Date and time are optional. Send the draft in WhatsApp and wait for confirmation.','Heure de Marrakech. Date et heure facultatives. Envoyez le message sur WhatsApp et attendez la confirmation.');
  $('time').setCustomValidity('');$('phone').setCustomValidity('')
 }
-document.addEventListener('click',e=>{
- if(!e.target.closest('#menu'))menu(false);
- const b=e.target.closest('[data-book]');if(!b)return;
- $('type').value=b.dataset.book||'solo';$('place').value=b.dataset.place||'academy';update();
- $('reserve').showModal();$('reserve').scrollTop=0
-});
-$('close').onclick=()=>$('reserve').close();
+render();
+if(booking){
+ const params=new URLSearchParams(location.search);
+ for(const id of ['type','place'])if([...$(id).options].some(o=>o.value===params.get(id)))$(id).value=params.get(id);
+ update();
 $('request').oninput=update;
 $('request').onsubmit=async e=>{
  e.preventDefault();
@@ -72,7 +83,7 @@ $('request').onsubmit=async e=>{
  const val=id=>$(id).value.trim(),label=id=>$(id).selectedOptions[0].text;
  if(!val('client')){$('client').focus();return}
  const payload={customer:val('client'),phone,training:val('type'),location:val('place'),sessions:+val('pack'),date:val('day')||null,time:val('time')||null,notes:val('notes'),locale:L('en','fr'),consent:$('agree').checked};
- const message=[L('Hello Youssef, I’m ','Bonjour Youssef, je suis ')+payload.customer+'.',L('I’d like to book: ','Je souhaite réserver : ')+label('type')+' · '+label('pack'),label('place')+' · '+$('price').value,[payload.date,payload.time].filter(Boolean).join(' '),phone,payload.notes,L('Could you confirm the price and availability?','Pouvez-vous confirmer le tarif et vos disponibilités ?')].filter(Boolean).join('\n');
+ const message=[L('Hello Youssef, I’m contacting Mohi Box. My name is ','Bonjour Youssef, je contacte Mohi Box. Je suis ')+payload.customer+'.',L('I’d like to book: ','Je souhaite réserver : ')+label('type')+' · '+label('pack'),label('place')+' · '+$('price').value,[payload.date,payload.time].filter(Boolean).join(' '),phone,payload.notes,L('Could you confirm the price and availability?','Pouvez-vous confirmer le tarif et vos disponibilités ?')].filter(Boolean).join('\n');
  const url='https://wa.me/212626918182?text='+encodeURIComponent(message);
  const button=$('request').querySelector('[type=submit]');button.disabled=true;
  $('notice').textContent=L('Saving request…','Enregistrement…');
@@ -80,13 +91,23 @@ $('request').onsubmit=async e=>{
  catch{$('notice').textContent=L('Request not saved. Send directly via WhatsApp ','Demande non enregistrée. Envoyez par WhatsApp ');const a=document.createElement('a');a.href=url;a.textContent='↗ WhatsApp';a.style.textDecoration='underline';$('notice').append(a)}
  finally{button.disabled=false}
 };
-render();
+}else{
 let timer;
-function stop(){clearTimeout(timer);$('intro').hidden=true}
+function stop(){if(!$("intro").hidden)$("top").classList.add("opened");clearTimeout(timer);$('intro').hidden=true}
 function start(){if(document.hidden)return;stop();void $('intro').offsetWidth;$('intro').hidden=false;timer=setTimeout(stop,2000)}
 $('skip').onclick=stop;$('replay').onclick=start;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){stop();menu(false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){stop();$("nav").classList.remove("open");$("menu").setAttribute("aria-expanded","false")}});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash){
  if(document.hidden)document.addEventListener('visibilitychange',start,{once:true});else start()
 }
 window.addEventListener('pagehide',stop);
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries)if(isIntersecting){
+   target.classList.add('arrive');
+   observer.unobserve(target);
+  }
+ },{rootMargin:'0px 0px -4% 0px'});
+ document.querySelectorAll('.section h2,.method,.plan,#films article,#venues article,details,.bill,#request').forEach(el=>observer.observe(el));
+}

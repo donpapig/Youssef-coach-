@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111110">
+<title>MOHI BOX • Youssef Mouhib | Book a session</title>
+<meta name="description" content="Private boxing with Moroccan professional boxer Youssef Mouhib. One-to-one, duo and kids coaching in Guéliz or at your villa, riad or hotel in Marrakech.">
+<meta property="og:title" content="Mohi Box • Youssef Mouhib • Private Boxing in Marrakech">
+<meta property="og:image" content="https://youssef-boxing-marrakech.vercel.app/assets/mohi-ring.webp">
+<link rel="icon" href="assets/ym.svg"><link rel="preload" href="assets/anton.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/mohi-ring.webp" as="image"><link rel="stylesheet" href="style.css"><script defer src="api.js"></script><script defer src="app.js"></script>
+</head>
+<body class="booking">
+<header><div class="wrap bar"><a class="brand" href="/#top"><img src="assets/mohibox.svg" alt="MOHI BOX"></a><div class="tools"><button id="lang">FR</button><a class="label" href="/#top" data-fr="← Retour">← Back</a></div></div></header>
+<main class="wrap bookingLayout">
+<section class="bill"><div class="label"><b></b>Youssef Mouhib · Marrakech</div>
+<h1 data-fr="Réservez<br><em>votre séance</em>">Book your<br><em>session</em></h1>
+<p data-fr="60 minutes · Heure de Marrakech">60 minutes · Marrakech time</p></section>
+<form id="request">
+<h2 data-fr="Votre entraînement">Choose training</h2>
+<label><span data-fr="Format">Training</span><select id="type"></select></label>
+<label><span data-fr="Lieu">Location</span><select id="place"></select></label>
+<label><span data-fr="Formule">Package</span><select id="pack"><option value="1" data-fr="1 séance">1 session</option><option value="10" data-fr="10 séances">10 sessions</option></select></label>
+<h2 data-fr="Date et heure">Date & time</h2><small data-fr="Facultatif · Heure de Marrakech">Optional · Marrakech time</small>
+<div class="pair"><label><span data-fr="Date souhaitée">Preferred date</span><input id="day" type="date"></label><label><span data-fr="Horaire souhaité">Preferred time</span><input id="time" type="time"></label></div>
+<h2 data-fr="Vos coordonnées">Your details</h2>
+<label><span data-fr="WhatsApp (avec indicatif)">WhatsApp (with country code)</span><input id="phone" autocomplete="tel" type="tel" required maxlength="25" placeholder="+212…"></label><label><span data-fr="Prénom">First name</span><input id="client" autocomplete="given-name" maxlength="50" required></label>
+<label><span data-fr="Notes (facultatif)">Notes (optional)</span><input id="notes" maxlength="280" placeholder="Goals, villa area, group size…" data-placeholder="Objectifs, quartier, nombre de personnes…"></label>
+<div class="total"><span data-fr="Estimation">Estimate</span><output id="price" aria-live="polite"></output></div>
+<label class="consent"><input id="agree" type="checkbox" required><span data-fr="J’accepte que MOHI BOX conserve ces informations pour traiter ma demande et me contacte sur WhatsApp.">I agree that MOHI BOX may store these details to handle my request and contact me on WhatsApp.</span></label><small id="notice" role="status"></small>
+<button type="submit" class="btn"><span data-fr="Continuer sur WhatsApp">Continue on WhatsApp</span><svg aria-hidden="true" viewBox="0 0 24 24" style="width:1.3em" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 20 20 4M5 4H20V19"/></svg></button>
+</form></main></body></html>
