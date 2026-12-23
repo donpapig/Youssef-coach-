@@ -60,3 +60,19 @@ input,select{scroll-margin-top:95px}
 }
 @media(max-width:380px){.tools{gap:5px}.actions .btn{font-size:10px;gap:5px;padding-inline:8px}header .btn{padding-inline:7px}.label{letter-spacing:.06em}h2{font-size:41px}#request .btn{font-size:11px;letter-spacing:.04em}}
 .bill p{color:#fff}.heroText .label span,.bill .label{text-shadow:0 1px 4px #000,0 0 10px #000}
+
+/* The full opening and the shorter transitions share one brand lockup. */
+#intro .poster{width:min(81vw,52svh,460px);margin-bottom:13svh}
+.poster strong img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 12px #000b)}
+.poster span{font-size:clamp(10px,2.6vw,13px);letter-spacing:.16em}
+#intro.quick .poster strong{animation-duration:.28s}
+#intro.quick .poster i{animation-duration:.76s}
+#intro.quick:after{animation-duration:.8s}
+#intro.quick{animation:brandExit .16s ease-in .69s forwards}
+@keyframes brandExit{to{opacity:0}}
+@media(max-height:500px) and (orientation:landscape){
+ #intro .poster{margin-bottom:5svh;width:45vw;max-width:300px}
+ #intro:before{background-position:center 43%}
+ .poster span{font-size:9px;letter-spacing:.08em}
+ .poster i{margin:6px auto}
+}
